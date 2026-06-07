@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wallet</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .neo {
+            border: 3px solid black;
+            box-shadow: 6px 6px 0 black;
+        }
+
+        .neo-btn {
+            border: 3px solid black;
+            box-shadow: 4px 4px 0 black;
+            transition: .15s;
+        }
+
+        .neo-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 black;
+        }
+    </style>
+</head>
+
+<body class="bg-yellow-100 min-h-screen">
+
+    <!-- Navbar -->
+    <div id="navbar-container"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Content -->
+    <main class="max-w-6xl mx-auto p-4 md:p-6">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
+
+            <div>
+                <h1 class="text-3xl font-black">
+                    Target Tabungan
+                </h1>
+
+                <p class="font-medium">
+                    Kelola tujuan keuanganmu.
+                </p>
+            </div>
+
+            <button id="openTargetModal" class="bg-green-400 px-5 py-3 rounded-2xl neo-btn font-black">
+                + Target Baru
+            </button>
+
+        </div>
+
+        <!-- Container -->
+        <div id="savingContainer" class="grid gap-6">
+
+            <div class="bg-white rounded-3xl neo p-10 text-center">
+
+                <h2 class="font-black text-xl">
+                    Belum ada target tabungan
+                </h2>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="targetModal" class="hidden fixed inset-0 bg-black/50 z-[90]">
+
+        <div class="flex justify-center items-center min-h-screen p-4">
+
+            <div class="bg-yellow-100 w-full max-w-md rounded-3xl neo p-6">
+
+                <h2 class="text-2xl font-black mb-5">
+                    Target Baru
+                </h2>
+
+                <form id="targetForm">
+
+                    <div class="mb-4">
+                        <label class="font-bold block mb-2">
+                            Nama Target
+                        </label>
+
+                        <input id="targetNama" required type="text" class="w-full p-3 border-4 border-black rounded-xl">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="font-bold block mb-2">
+                            Target Nominal
+                        </label>
+
+                        <input id="targetNominal" required min="1" type="number"
+                            class="w-full p-3 border-4 border-black rounded-xl">
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="font-bold block mb-2">
+                            Deadline
+                        </label>
+
+                        <input id="targetDeadline" required type="date"
+                            class="w-full p-3 border-4 border-black rounded-xl">
+                    </div>
+
+                    <div class="flex gap-3">
+
+                        <button type="button" id="closeTargetModal"
+                            class="flex-1 py-3 bg-gray-300 rounded-xl neo-btn font-bold">
+
+                            Batal
+
+                        </button>
+
+                        <button type="submit" class="flex-1 py-3 bg-green-400 rounded-xl neo-btn font-bold">
+
+                            Simpan
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SETOR TABUNGAN MODAL -->
+    <div id="setorModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[90] transition-all duration-300">
+
+        <!-- Container wrapper dengan padding agar tidak mentok di layar HP -->
+        <div class="flex justify-center items-center min-h-screen p-4">
+
+            <!-- CARD MODAL BOX -->
+            <div
+                class="bg-yellow-50 w-full max-w-md rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-5 md:p-6 relative transform transition-all">
+
+                <!-- HEADER MODAL -->
+                <div class="flex justify-between items-center mb-5 pb-3 border-b border-black/10">
+                    <h2 class="text-xl md:text-2xl font-black text-gray-900 tracking-tight">
+                        🏦 Setor Tabungan
+                    </h2>
+                </div>
+
+                <!-- FORM -->
+                <form id="setorForm" class="space-y-5">
+
+                    <!-- Hidden Input untuk ID Tabungan -->
+                    <input type="hidden" id="savingId">
+
+                    <!-- Input Nominal -->
+                    <div>
+                        <label for="setorNominal" class="font-black text-sm text-gray-800 block mb-1.5">
+                            Nominal Setoran (Rp)
+                        </label>
+                        <input id="setorNominal" type="number" required min="1" placeholder="Masukkan nominal setoran"
+                            class="w-full p-3 bg-white rounded-xl border-2 border-black font-bold text-gray-900 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all text-sm md:text-base">
+                    </div>
+
+                    <!-- BUTTON ACTIONS -->
+                    <div class="flex gap-3 pt-1">
+                        <!-- Tombol Batal -->
+                        <button type="button" id="closeSetorModal"
+                            class="flex-1 bg-gray-200 text-gray-800 border-2 border-black py-3 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 font-black text-sm md:text-base cursor-pointer">
+                            Batal
+                        </button>
+
+                        <!-- Tombol Setor -->
+                        <button type="submit"
+                            class="flex-1 bg-cyan-400 text-black border-2 border-black py-3 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 font-black text-sm md:text-base cursor-pointer">
+                            Setor
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../assets/script.js"></script>
+
+</body>
+
+</html>

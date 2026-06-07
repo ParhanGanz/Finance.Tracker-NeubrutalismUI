@@ -1,0 +1,45 @@
+<nav class="bg-cyan-400 border-b-4 border-black p-3 md:p-4 sticky top-0 z-40 select-none">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+        <!-- LOGO -->
+        <a href="#" class="flex items-center gap-2 group">
+            <h1 class="text-xl md:text-2xl font-black tracking-wide text-black transition-transform group-hover:scale-105 duration-150">
+                💰 My Wallet
+            </h1>
+        </a>
+
+        <!-- USER PROFILE & MENU -->
+        <div class="flex items-center gap-3 md:gap-4">
+            
+            <!-- Info Profil (Wrapper dibuat flex agar selalu rapi) -->
+            <div class="flex items-center gap-2.5">
+                <!-- Avatar -->
+                <img src="../assets/img/hanz.jpg" alt="Avatar Muhammad Parhan"
+                    class="w-9 h-9 md:w-10 md:h-10 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] object-cover">
+                
+                <!-- Detail Nama (Teks dikecilkan sedikit di mobile agar muat, tidak langsung hilang) -->
+                <div class="text-left block sm:block">
+                    <p class="font-black text-xs md:text-base leading-tight text-black max-w-[120px] sm:max-w-none truncate">
+                        Muhammad Parhan
+                    </p>
+                    <span class="font-bold text-[10px] md:text-xs text-black/70 block mt-0.5 leading-none">
+                        Pengguna Aktif
+                    </span>
+                </div>
+            </div>
+
+            <!-- Divider (Hanya muncul dari layar tablet ke atas jika dibutuhkan) -->
+            <div class="hidden md:block w-[2px] h-6 bg-black opacity-30 mx-1"></div>
+
+            <!-- TOMBOL BURGER MENU -->
+            <button id="menuBtn" 
+                class="flex items-center justify-center bg-white w-9 h-9 md:w-10 md:h-10 rounded-xl border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all duration-150 cursor-pointer text-lg md:text-xl font-black"
+                aria-label="Buka Menu"
+                title="Buka Menu">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</nav>
